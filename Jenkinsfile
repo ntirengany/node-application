@@ -1,22 +1,69 @@
+// STEP 1
+
+// pipeline {
+//     agent any
+//     stages {
+//         stage('Build') {
+//             steps {
+//                 echo "Building the project..."
+//                 sh 'ls -la'
+//             }
+//         }
+//         stage('Test') {
+//             steps {
+//                 echo "Running tests..."
+//             }
+//         }
+//         stage('Deploy') {
+//             steps {
+//                 echo "Deploying the project..."
+//             }
+//         }
+//     }
+// }
+
+// STEP 2
+
 pipeline {
-    agent any // Runs on any available agent
+    agent any
+
+    environment {
+        DOCKER_IMAGE = 'itpacific45/node-web-app'
+        DOCKER_CREDENTIALS_ID = 'docker-hub-credential-id'
+    }
+
     stages {
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                echo "Building the project..."
-                sh 'ls -la' // Linux/macOS command
-                // For Windows: bat 'dir'
+                checkout scm
             }
         }
-        stage('Test') {
+
+        stage('Build Docker Image') {
             steps {
-                echo "Running tests..."
+                script {
+                    dockerImage = docker.build("${DOCKER_IMAGE}:latest")
+                }
             }
         }
-        stage('Deploy') {
+
+        stage('Push to Docker Hub') {
             steps {
-                echo "Deploying the project..." // Corrected line
+                script {
+                    docker.withRegistry('https://index.docker.io/v1/', DOCKER_CREDENTIALS_ID) {
+                        dockerImage.push('latest')
+                    }
+                }
             }
         }
+
+        stage('Deploy to Local Docker Host') {
+            steps {
+                    sh '''
+                        docker rm -f node-web-app || true
+                        docker run -d --name node-web-app -p 3000:3000 classictech45@gmail.com/node-web-app:latest
+                    '''
+        }
+     }
     }
 }
