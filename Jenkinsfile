@@ -29,7 +29,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'itpacific45/node-web-app'
-        DOCKER_CREDENTIALS_ID = 'docker-hub-credential-id'
+        // DOCKER_CREDENTIALS_ID = 'docker-hub-credential-id'
     }
 
     stages {
@@ -47,21 +47,21 @@ pipeline {
             }
         }
 
-        stage('Push to Docker Hub') {
-            steps {
-                script {
-                    docker.withRegistry('https://index.docker.io/v1/', DOCKER_CREDENTIALS_ID) {
-                        dockerImage.push('latest')
-                    }
-                }
-            }
-        }
+        // stage('Push to Docker Hub') {
+        //     steps {
+        //         script {
+        //             docker.withRegistry('https://index.docker.io/v1/', DOCKER_CREDENTIALS_ID) {
+        //                 dockerImage.push('latest')
+        //             }
+        //         }
+        //     }
+        // }
 
         stage('Deploy to Local Docker Host') {
             steps {
                     sh '''
                         docker rm -f node-web-app || true
-                        docker run -d --name node-web-app -p 3000:3000 classictech45@gmail.com/node-web-app:latest
+                        docker run -d --name node-web-app -p 3000:3000 itpacific45/node-web-app:latest
                     '''
         }
      }
