@@ -54,5 +54,11 @@ pipeline {
                 '''
             }
         }
+
+        stage('Test Stage') {
+    steps {
+        echo "Jenkinsfile is working"
+    }
+}
     }
 }
