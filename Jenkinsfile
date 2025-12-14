@@ -1,5 +1,3 @@
-// STEP 1
-
 // pipeline {
 //     agent any
 //     stages {
@@ -22,14 +20,13 @@
 //     }
 // }
 
-// STEP 2
 
 pipeline {
     agent any
 
     environment {
         APP_NAME = "node-web-app"
-        DOCKER_IMAGE = "itpacific45/node-web-app"
+        DOCKER_IMAGE = "ngilbert100/node-web-app"
         DOCKER_TAG = "latest"
         CONTAINER_NAME = "node-web-app-container"
         DOCKER_CREDENTIALS_ID = "docker-hub-credential-id"
@@ -80,10 +77,10 @@ pipeline {
 
     post {
         success {
-            echo "Deployment completed successfully 🚀"
+            echo "Deployment completed"
         }
         failure {
-            echo "Deployment failed ❌"
+            echo "Deployment failed"
         }
     }
 }
